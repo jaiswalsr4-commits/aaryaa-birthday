@@ -119,17 +119,13 @@ nav a.on,nav a:hover{color:var(--rose)}
 .songs li{padding:.6rem 1rem;border-radius:10px;cursor:pointer}
 .songs li.on,.songs li:hover{background:#fdeef2}
 .hint{font-family:'Caveat';font-size:1.3rem;color:var(--rose);text-align:center;margin:.6rem 0}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2rem;padding:1rem}
-.vf{position:relative;width:100%;aspect-ratio:1;background:#f3e3ea;overflow:hidden}
-.vf video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#ffffffe0;color:var(--rose);display:grid;place-items:center;font-size:1.4rem;padding-left:4px;box-shadow:0 4px 16px #0003}
-.vmsg{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:.6rem;font-size:.95rem}
-.vt.bad .vmsg{display:grid}.vt.bad video{display:none}.vt.bad .pb{display:none}
-#vm{position:fixed;inset:0;background:#1b1118ee;z-index:85;display:none;place-items:center;padding:1rem}
-#vm.on{display:grid}
-.vmw{text-align:center;color:#fff;max-width:94vw}
-#vmv{max-width:92vw;max-height:78vh;border-radius:12px;background:#000}
-#vmx{position:absolute;top:1rem;right:1.4rem;font-size:2.2rem;background:none;color:#fff}
+.vlist{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:2.4rem}
+.vc{background:#fff;border-radius:20px;padding:12px 12px 20px;box-shadow:0 12px 36px #d9738f33;text-align:center}
+.vc video{display:block;width:100%;max-height:72vh;border-radius:12px;background:#1b1118;object-fit:contain}
+.vc small{display:block;letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--rose);margin:1rem 0 .2rem}
+.vc p{font-family:'Caveat',cursive;font-size:1.55rem;line-height:1.3;color:#43283a}
+.vmsg{display:none;height:260px;place-items:center;background:#f3e3ea;border-radius:12px;padding:1rem;font-size:1rem}
+.vc.bad video{display:none}.vc.bad .vmsg{display:grid}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
 .fv{background:linear-gradient(135deg,#fff,#f1e8fb);border-radius:16px;padding:1rem;text-align:center;box-shadow:0 6px 18px #c9a6e833;transition:.3s}
 .fv:hover{transform:translateY(-4px)}
@@ -161,7 +157,6 @@ nav a.on,nav a:hover{color:var(--rose)}
 #toast{position:fixed;left:50%;bottom:5rem;transform:translateX(-50%);background:#5a3e4be6;color:#fff;padding:.7rem 1.3rem;border-radius:30px;z-index:99;opacity:0;transition:.4s;pointer-events:none;font-size:1rem;text-align:center}
 #toast.on{opacity:1}
 .hint{display:inline-block;background:#fff;border-radius:30px;padding:.3rem 1rem;font-size:.95rem;margin-top:1rem;box-shadow:0 4px 14px #d9738f22;font-style:italic}
-.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
 .vid{background:#fff;padding:10px 10px 12px;border-radius:14px;box-shadow:0 8px 22px #d9738f33}
 .vid video{width:100%;aspect-ratio:16/9;border-radius:8px;background:#f3dfe6;display:block}
 .vid p{font-family:'Caveat';font-size:1.35rem;text-align:center;margin-top:.4rem}
@@ -177,6 +172,7 @@ footer{text-align:center;padding:2rem;font-size:.95rem;opacity:.7}
   <ul id="menu">
     <li><a href="#home" data-p="home">Welcome</a></li>
     <li><a href="#memories" data-p="memories">Memories</a></li>
+    <li><a href="#edits" data-p="edits">Edits</a></li>
     <li><a href="#words" data-p="words">Words &amp; Music</a></li>
     <li><a href="#finale" data-p="finale">Surprise</a></li>
     <li><button id="mus" title="Music on/off" aria-label="Toggle music">♪</button></li>
@@ -206,12 +202,18 @@ footer{text-align:center;padding:2rem;font-size:.95rem;opacity:.7}
   <p class="sub">Every picture is a tiny piece of us. Tap any photo to see it bigger.</p>
   <div class="card"><h3>Polaroid Wall</h3><p class="sub" style="margin-bottom:1rem">Tap any photo to see it bigger. Use the arrows to flip through.</p><div class="grid" id="pgrid"></div></div>
   <div class="card"><h3>Our Memory Slideshow</h3><div id="show"><div id="showcap"></div></div></div>
-  <div class="card"><h3>Moving Pictures</h3><p class="sub" style="margin-bottom:1rem">Press play on any clip. Nothing starts on its own.</p><div class="vids" id="vids"></div></div>
-  <div class="card"><h3>Little Video Memories</h3><p class="hint">Tap any clip to watch it ▶</p><div class="vgrid" id="vids"></div></div>
   <div class="card"><h3>Our Journey Together</h3><div class="tl" id="tl"></div></div>
   <div class="card"><h3>Little Things I Never Want To Forget</h3><ul class="lil" id="lil"></ul></div>
   <div class="card"><h3>Things I Will Always Remember About You</h3><div class="fgrid" id="faves"></div></div>
-  <p style="text-align:center"><a class="btn" style="text-decoration:none;display:inline-block" href="#words">Read My Words →</a></p>
+  <p style="text-align:center"><a class="btn" style="text-decoration:none;display:inline-block" href="#edits">See My Edits →</a></p>
+</section>
+
+<!-- PAGE: EDITS FOR HER -->
+<section class="page" id="edits">
+  <h2 class="title script">Edits Made For You</h2>
+  <p class="sub">I made each of these myself, from your pictures, one frame at a time. You are the only one who belongs in the frame. Tap play and watch them one by one.</p>
+  <div class="vlist" id="vids"></div>
+  <p style="text-align:center;margin-top:2.6rem"><a class="btn" style="text-decoration:none;display:inline-block" href="#words">Read My Words →</a></p>
 </section>
 
 <!-- PAGE 3 -->
@@ -264,7 +266,6 @@ footer{text-align:center;padding:2rem;font-size:.95rem;opacity:.7}
 
 <div id="lb"><button class="x" id="lbx" aria-label="Close">×</button>
   <div style="display:flex;align-items:center"><button class="arr" id="lbp">‹</button><figure><img id="lbi" alt=""><figcaption class="hand" style="font-size:1.6rem" id="lbc"></figcaption></figure><button class="arr" id="lbn">›</button></div></div>
-<div id="vm"><button id="vmx" aria-label="Close">×</button><div class="vmw"><video id="vmv" controls playsinline></video><p class="hand" style="font-size:1.6rem;margin-top:.6rem" id="vmc"></p></div></div>
 <div id="md"><div class="paper"><button class="x" id="mdx" aria-label="Close">×</button><h4 id="mdt"></h4><div id="mdb"></div></div></div>
 <button id="top" aria-label="Back to top">↑</button>
 <div id="toast"></div>
@@ -307,14 +308,14 @@ const C = {
     {src:"assets/slideshow/5.jpg", cap:"Together, even when we are apart"},
     {src:"assets/slideshow/6.jpg", cap:"You are the best thing that ever happened to me"}
   ],
-  // Put clips in assets/videos/ and name them clip1.mp4 to clip6.mp4
+  // EDITS PAGE: your 6 edited videos in assets/videos/ (clip1.mp4 to clip6.mp4)
   videos: [
-    {src:"assets/videos/clip1.mp4", cap:"A moment I keep replaying in my head"},
-    {src:"assets/videos/clip2.mp4", cap:"Your laugh, saved forever"},
-    {src:"assets/videos/clip3.mp4", cap:"Something small that felt very big"},
-    {src:"assets/videos/clip4.mp4", cap:"Pure happiness, no filter needed"},
-    {src:"assets/videos/clip5.mp4", cap:"Because you deserve to see yourself the way I do"},
-    {src:"assets/videos/clip6.mp4", cap:"One more for the road, Jaannuu"}
+    {src:"assets/videos/clip1.mp4", cap:"Our first little edit, made with all my love"},
+    {src:"assets/videos/clip2.mp4", cap:"Your pictures, moving the way my heart does around you"},
+    {src:"assets/videos/clip3.mp4", cap:"Frame by frame, thinking of you"},
+    {src:"assets/videos/clip4.mp4", cap:"I made this one smiling the whole time"},
+    {src:"assets/videos/clip5.mp4", cap:"Because you deserve a little movie of your own"},
+    {src:"assets/videos/clip6.mp4", cap:"One last edit, for my favourite person"}
   ],
   timeline: [
     {d:"13 June 2026", t:"The first hello", x:"We spoke for the first time. I had no idea that one conversation would slowly become my favourite part of every day."},
@@ -443,17 +444,11 @@ C.slides.forEach((p,i)=>{const im=new Image();im.onerror=()=>fb(im,ph(i));im.src
 let si=0;const sims=()=>$$('#show img');
 function slide(){const a=sims();if(!a.length)return;const order=[...a].reverse();order[si].classList.remove('on');si=(si+1)%order.length;order[si].classList.add('on');$('#showcap').textContent=C.slides[si].cap}
 $('#showcap').textContent=C.slides[0].cap;setInterval(()=>{if(location.hash==='#memories')slide()},3500);
-$('#vids').innerHTML=C.videos.map((v,i)=>{const b=v.src.replace(/\.\w+$/,'');const t=[['mp4','video/mp4'],['MP4','video/mp4'],['mov','video/quicktime'],['MOV','video/quicktime'],['webm','video/webm']];return `<div class="pol vt" data-i="${i}" style="--rot:${(i%2?1:-1)*(1+i%3)}deg"><div class="vf"><video muted playsinline preload="metadata">${t.map(([e,m],k)=>`<source src="${b}.${e}#t=0.5" type="${m}"${k==t.length-1?` onerror="this.closest('.vt').classList.add('bad')"`:''}>`).join('')}</video><span class="pb">▶</span><span class="vmsg">Add clip${i+1}.mp4<br>to assets/videos</span></div><p>${v.cap}</p></div>`}).join('');
-const vm=$('#vm'),vmv=$('#vmv');
-function vclose(){vmv.pause();vmv.removeAttribute('src');vmv.load();vm.classList.remove('on')}
-$('#vids').onclick=e=>{const t=e.target.closest('.vt');if(!t)return;const v=t.querySelector('video'),u=(v.currentSrc||v.getAttribute('src')||'').split('#')[0];
-  if(t.classList.contains('bad')||!u){toast('Add clip'+(+t.dataset.i+1)+'.mp4 to assets/videos');return}
-  aud.pause();ui(false);vmv.src=u;$('#vmc').textContent=C.videos[+t.dataset.i].cap;vm.classList.add('on');vmv.play().catch(()=>{})};
-$('#vmx').onclick=vclose;vm.onclick=e=>{if(e.target===vm)vclose()};
+$('#vids').innerHTML=C.videos.map((v,i)=>{const b=v.src.replace(/\.\w+$/,'');const t=[['mp4','video/mp4'],['MP4','video/mp4'],['mov','video/quicktime'],['MOV','video/quicktime'],['webm','video/webm']];return `<div class="vc"><video controls playsinline preload="metadata">${t.map(([e,m],k)=>`<source src="${b}.${e}#t=0.5" type="${m}"${k==t.length-1?` onerror="this.closest('.vc').classList.add('bad')"`:''}>`).join('')}</video><span class="vmsg">Add clip${i+1}.mp4 to assets/videos</span><small>Edit ${String(i+1).padStart(2,'0')}</small><p>${v.cap}</p></div>`}).join('');
+$('#vids').addEventListener('play',e=>{aud.pause();ui(false);$$('#vids video').forEach(v=>{if(v!==e.target)v.pause()})},true);
 $('#tl').innerHTML=C.timeline.map(t=>`<div><b>${t.d}</b> · <strong>${t.t}</strong><br>${t.x}</div>`).join('');
 $('#lil').innerHTML=C.little.map(t=>`<li>${t}</li>`).join('');
 $('#faves').innerHTML=C.faves.map(f=>`<div class="fv"><span>${f.i}</span><small>${f.k}</small><b>${f.v}</b></div>`).join('');
-$('#vids').innerHTML=C.videos.map((v,i)=>`<figure><video src="${v.src}" controls playsinline preload="metadata" onerror="this.outerHTML='<div class=vph>Add clip${i+1}.mp4 to assets/videos</div>'"></video><figcaption>${v.cap}</figcaption></figure>`).join('');
 /* lightbox */
 let li=0;const lb=$('#lb');
 function lbo(i){li=(i+C.photos.length)%C.photos.length;$('#lbi').src=$$('#pgrid img')[li].src;$('#lbc').textContent=C.photos[li].cap;lb.classList.add('on')}
@@ -521,14 +516,14 @@ $('#again').onclick=()=>{$('.stage').style.display='';$('#end').style.display='n
   ph1.slice(0,C.photos.length).forEach((f,i)=>{C.photos[i].src=enc(f);setImg($$('#pgrid img')[i],f)});
   const sims2=[...$$('#show img')].reverse();
   sl.slice(0,C.slides.length).forEach((f,i)=>setImg(sims2[i],f));
-  vd.slice(0,C.videos.length).forEach((f,i)=>{const t=$$('#vids .vt')[i];if(!t)return;t.classList.remove('bad');const v=t.querySelector('video');v.innerHTML='';v.onerror=()=>t.classList.add('bad');v.src=enc(f)+'#t=0.5';v.load()});
+  vd.slice(0,C.videos.length).forEach((f,i)=>{const t=$$('#vids .vc')[i];if(!t)return;t.classList.remove('bad');const v=t.querySelector('video');v.innerHTML='';v.onerror=()=>t.classList.add('bad');v.src=enc(f)+'#t=0.5';v.load()});
   cv.slice(0,C.songs.length).forEach((f,i)=>C.songs[i].cover=enc(f));
   mu.slice(0,C.songs.length).forEach((f,i)=>C.songs[i].src=enc(f));
   if(cv.length||mu.length)load(ci,false);
 })();
 
 /* ---------- router, nav, extras ---------- */
-function route(){const h=(location.hash||'#home').slice(1);const id=['home','memories','words','finale'].includes(h)?h:'home';
+function route(){const h=(location.hash||'#home').slice(1);const id=['home','memories','edits','words','finale'].includes(h)?h:'home';
   $$('.page').forEach(p=>p.classList.toggle('on',p.id===id));
   $$('nav a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===id));
   $('#menu').classList.remove('open');scrollTo(0,0);
@@ -537,7 +532,7 @@ addEventListener('hashchange',route);route();
 $('#burger').onclick=()=>$('#menu').classList.toggle('open');
 addEventListener('scroll',()=>$('#top').classList.toggle('show',scrollY>500));
 $('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
-addEventListener('keydown',e=>{if(e.key==='Escape'){vclose();lb.classList.remove('on');$('#md').classList.remove('on')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');$('#md').classList.remove('on')}});
 </script>
 </body>
 </html>
