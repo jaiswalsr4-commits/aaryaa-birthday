@@ -119,13 +119,11 @@ nav a.on,nav a:hover{color:var(--rose)}
 .songs li{padding:.6rem 1rem;border-radius:10px;cursor:pointer}
 .songs li.on,.songs li:hover{background:#fdeef2}
 .hint{font-family:'Caveat';font-size:1.3rem;color:var(--rose);text-align:center;margin:.6rem 0}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),250px));gap:1.4rem;justify-content:center}
-.vgrid figure{background:#fff;padding:10px 10px 14px;border-radius:14px;box-shadow:0 8px 24px #d9738f2e}
-.vgrid figure>.vbox{margin:0}
-.vbox{position:relative;width:100%;aspect-ratio:3/4;background:#1b1118;border-radius:10px;overflow:hidden}
-.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.vph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;color:#fff;font-size:.95rem}
-.vgrid figcaption{font-family:'Caveat';font-size:1.35rem;text-align:center;margin-top:.5rem}
+.vgrid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1.4rem}
+.vgrid figure{display:block;box-sizing:border-box;width:240px;max-width:100%;margin:0;background:#fff;padding:10px 10px 14px;border-radius:14px;box-shadow:0 8px 24px #d9738f2e}
+.vgrid video{display:block;width:100%;height:320px;object-fit:contain;background:#1b1118;border-radius:10px}
+.vph{width:100%;height:320px;display:grid;place-items:center;text-align:center;padding:1rem;box-sizing:border-box;background:#f3e3ea;border-radius:10px;font-size:1rem}
+.vgrid figcaption{display:block;font-family:'Caveat',cursive;font-size:1.35rem;line-height:1.3;text-align:center;margin-top:.6rem;color:#43283a}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
 .fv{background:linear-gradient(135deg,#fff,#f1e8fb);border-radius:16px;padding:1rem;text-align:center;box-shadow:0 6px 18px #c9a6e833;transition:.3s}
 .fv:hover{transform:translateY(-4px)}
@@ -438,7 +436,7 @@ C.slides.forEach((p,i)=>{const im=new Image();im.onerror=()=>fb(im,ph(i));im.src
 let si=0;const sims=()=>$$('#show img');
 function slide(){const a=sims();if(!a.length)return;const order=[...a].reverse();order[si].classList.remove('on');si=(si+1)%order.length;order[si].classList.add('on');$('#showcap').textContent=C.slides[si].cap}
 $('#showcap').textContent=C.slides[0].cap;setInterval(()=>{if(location.hash==='#memories')slide()},3500);
-$('#vids').innerHTML=C.videos.map((v,i)=>{const b=v.src.replace(/\.\w+$/,'');const t=[['mp4','video/mp4'],['MP4','video/mp4'],['mov','video/quicktime'],['MOV','video/quicktime'],['webm','video/webm']];return `<figure><div class="vbox"><video controls playsinline preload="metadata">${t.map(([e,m],k)=>`<source src="${b}.${e}" type="${m}"${k==t.length-1?` onerror="this.closest('.vbox').innerHTML='<div class=vph>Add clip${i+1}.mp4 to assets/videos</div>'"`:''}>`).join('')}</video></div><figcaption>${v.cap}</figcaption></figure>`}).join('');
+$('#vids').innerHTML=C.videos.map((v,i)=>{const b=v.src.replace(/\.\w+$/,'');const t=[['mp4','video/mp4'],['MP4','video/mp4'],['mov','video/quicktime'],['MOV','video/quicktime'],['webm','video/webm']];return `<figure><video controls playsinline preload="metadata">${t.map(([e,m],k)=>`<source src="${b}.${e}" type="${m}"${k==t.length-1?` onerror="this.parentNode.outerHTML='<div class=vph>Add clip${i+1}.mp4 to assets/videos</div>'"`:''}>`).join('')}</video><figcaption>${v.cap}</figcaption></figure>`}).join('');
 $('#tl').innerHTML=C.timeline.map(t=>`<div><b>${t.d}</b> · <strong>${t.t}</strong><br>${t.x}</div>`).join('');
 $('#lil').innerHTML=C.little.map(t=>`<li>${t}</li>`).join('');
 $('#faves').innerHTML=C.faves.map(f=>`<div class="fv"><span>${f.i}</span><small>${f.k}</small><b>${f.v}</b></div>`).join('');
@@ -493,6 +491,28 @@ $('#secret').onclick=()=>{$('#hidden').style.display='block';$('#hidden').scroll
 $('#close').textContent=C.closing;
 $('#theend').onclick=()=>{$('.stage').style.display='none';$('#end').style.display='grid';$('.sub',$('#finale'))&&0;scrollTo({top:0,behavior:'smooth'});confetti(90)};
 $('#again').onclick=()=>{$('.stage').style.display='';$('#end').style.display='none'};
+
+/* ---------- GitHub Pages auto-detect: uses whatever file names you uploaded ---------- */
+(async function auto(){
+  const h=location.hostname;if(!h.endsWith('github.io'))return;
+  const owner=h.split('.')[0],repo=location.pathname.split('/')[1]||h;
+  const api=`https://api.github.com/repos/${owner}/${repo}/contents`;
+  const get=async u=>{try{const r=await fetch(u);return r.ok?await r.json():[]}catch(e){return[]}};
+  const enc=f=>f.split('/').map(encodeURIComponent).join('/');
+  const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true});
+  const rootDir=(await get(api)).find(f=>f.type==='dir'&&f.name.toLowerCase()==='assets');if(!rootDir)return;
+  const sub=await get(`${api}/${rootDir.path}`);
+  const list=async(n,re)=>{const d=sub.find(f=>f.type==='dir'&&f.name.toLowerCase()===n);if(!d)return[];return(await get(`${api}/${d.path}`)).filter(f=>f.type==='file'&&re.test(f.name)).map(f=>f.path).sort(nat)};
+  const [ph1,sl,cv,vd,mu]=await Promise.all([list('photos',/\.(jpe?g|png|webp|gif|avif)$/i),list('slideshow',/\.(jpe?g|png|webp|gif|avif)$/i),list('covers',/\.(jpe?g|png|webp|gif|avif)$/i),list('videos',/\.(mp4|mov|m4v|webm)$/i),list('music',/\.(mp3|m4a|wav|ogg|aac)$/i)]);
+  const setImg=(im,f)=>{if(!im)return;delete im.dataset.b;im.dataset.n=0;im.src=enc(f)};
+  ph1.slice(0,C.photos.length).forEach((f,i)=>{C.photos[i].src=enc(f);setImg($$('#pgrid img')[i],f)});
+  const sims2=[...$$('#show img')].reverse();
+  sl.slice(0,C.slides.length).forEach((f,i)=>setImg(sims2[i],f));
+  vd.slice(0,C.videos.length).forEach((f,i)=>{const fg=$$('#vids figure')[i];if(fg)fg.firstElementChild.outerHTML=`<video controls playsinline preload="metadata" src="${enc(f)}"></video>`});
+  cv.slice(0,C.songs.length).forEach((f,i)=>C.songs[i].cover=enc(f));
+  mu.slice(0,C.songs.length).forEach((f,i)=>C.songs[i].src=enc(f));
+  if(cv.length||mu.length)load(ci,false);
+})();
 
 /* ---------- router, nav, extras ---------- */
 function route(){const h=(location.hash||'#home').slice(1);const id=['home','memories','words','finale'].includes(h)?h:'home';
